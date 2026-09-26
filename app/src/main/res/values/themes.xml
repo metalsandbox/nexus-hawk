@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <style name="Theme.NexusHawk" parent="android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:fontFamily">sans</item>
+        <item name="android:colorPrimary">@color/cyan_500</item>
+        <item name="android:colorPrimaryDark">@color/cyan_700</item>
+        <item name="android:colorAccent">@color/pink_a200</item>
+        <item name="android:windowBackground">@color/background</item>
+        <item name="android:navigationBarColor">#000000</item>
+        <item name="android:statusBarColor">@color/cyan_700</item>
+        <item name="android:windowLightStatusBar">false</item>
+    </style>
+</resources>

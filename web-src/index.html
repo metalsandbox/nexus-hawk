@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#006874">
+  <title>Nexus Hawk · Surveillance Server</title>
+</head>
+<body>
+  <a class="m3-skip-link" href="#main-content">Skip to main content</a>
+  <aside class="m3-navigation-rail" aria-label="Primary navigation">
+    <div class="m3-brand" aria-label="Nexus Hawk">
+      <span class="m3-brand-mark"><md-icon>videocam</md-icon></span>
+      <span class="m3-brand-name">Nexus<br>Hawk</span>
+    </div>
+    <nav class="m3-primary-navigation">
+      <button class="m3-nav-destination active" type="button" data-page="0" aria-current="page">
+        <span class="m3-nav-indicator"><md-icon>dashboard</md-icon></span>
+        <span class="m3-nav-label">Dashboard</span>
+      </button>
+      <button class="m3-nav-destination" type="button" data-page="1">
+        <span class="m3-nav-indicator"><md-icon>notifications</md-icon></span>
+        <span class="m3-nav-label">Events</span>
+      </button>
+      <button class="m3-nav-destination" type="button" data-page="2">
+        <span class="m3-nav-indicator"><md-icon>video_library</md-icon></span>
+        <span class="m3-nav-label">Recordings</span>
+      </button>
+      <button class="m3-nav-destination" type="button" data-page="3">
+        <span class="m3-nav-indicator"><md-icon>settings</md-icon></span>
+        <span class="m3-nav-label">System</span>
+      </button>
+      <button class="m3-nav-destination" type="button" data-page="4">
+        <span class="m3-nav-indicator"><md-icon>motion_photos_on</md-icon></span>
+        <span class="m3-nav-label">Motion</span>
+      </button>
+    </nav>
+    <div class="m3-rail-actions">
+      <span id="status-badge" class="m3-status-badge" role="status" aria-live="polite">Connecting…</span>
+      <button class="m3-icon-button" id="theme-toggle" type="button" aria-label="Toggle dark/light mode">
+        <md-icon id="theme-icon">dark_mode</md-icon>
+      </button>
+    </div>
+  </aside>
+
+  <header class="m3-compact-app-bar">
+    <div class="m3-title-container">
+      <md-icon>videocam</md-icon>
+      <h1 class="m3-title">Nexus Hawk</h1>
+    </div>
+    <div class="m3-header-actions">
+      <span id="compact-status-badge" class="m3-status-badge" role="status" aria-live="polite">Connecting…</span>
+      <button class="m3-icon-button" id="compact-theme-toggle" type="button" aria-label="Toggle dark/light mode">
+        <md-icon id="compact-theme-icon">dark_mode</md-icon>
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Viewports -->
+  <main id="main-content" class="m3-content-container" tabindex="-1">
+    <!-- Tab 0: Dashboard -->
+    <section id="dashboard-page" class="m3-page active" aria-labelledby="dashboard-title">
+      <div class="m3-page-header m3-dashboard-header">
+        <div>
+          <h2 id="dashboard-title" class="m3-page-title">Dashboard</h2>
+        </div>
+      </div>
+      <div class="m3-summary-grid">
+        <div class="m3-summary-card">
+          <div class="m3-summary-title"><md-icon>lan</md-icon>Service & Network</div>
+          <div id="service-status" class="m3-summary-value">Loading…</div>
+        </div>
+        <div class="m3-summary-card">
+          <div class="m3-summary-title"><md-icon>videocam</md-icon>Camera Pipeline</div>
+          <div id="pipeline-status" class="m3-summary-value">Loading…</div>
+        </div>
+        <div class="m3-summary-card">
+          <div class="m3-summary-title"><md-icon>motion_sensor_active</md-icon>Motion Analysis</div>
+          <div id="motion-status" class="m3-summary-value">Loading…</div>
+        </div>
+        <div class="m3-summary-card">
+          <div class="m3-summary-title"><md-icon>memory</md-icon>Device Hardware</div>
+          <div id="device-status" class="m3-summary-value">Loading…</div>
+        </div>
+      </div>
+
+      <article class="m3-card m3-media-card">
+        <div class="m3-card-header">
+          <h2 class="m3-card-title">
+            <md-icon>live_tv</md-icon>
+            Live WebRTC View
+          </h2>
+        </div>
+        <div class="m3-video-wrapper">
+          <video id="live-video" autoplay muted playsinline aria-label="Live Camera Stream"></video>
+        </div>
+        <div class="m3-video-footer">
+          <span id="live-status">Connecting…</span>
+        </div>
+      </article>
+    </section>
+
+    <!-- Tab 1: Events -->
+    <section id="events-page" class="m3-page" aria-labelledby="events-title">
+      <div class="m3-page-header">
+        <h2 id="events-title" class="m3-page-title">Events</h2>
+      </div>
+      <div class="m3-filter-bar">
+        <input id="event-date" type="hidden">
+        <button id="event-date-trigger" class="m3-date-picker-trigger" type="button" aria-haspopup="dialog" aria-expanded="false">
+          <span class="m3-date-picker-trigger-label">Event date</span>
+          <span class="m3-date-picker-trigger-value">Select date</span>
+          <md-icon aria-hidden="true">calendar_month</md-icon>
+        </button>
+        <button class="m3-button m3-button--text" id="clear-event-date" type="button">Clear date</button>
+      </div>
+      <div id="event-list" class="m3-event-list"></div>
+      <div class="m3-load-more">
+        <button class="m3-button m3-button--tonal" id="more-events" type="button" hidden>
+          <md-icon>expand_more</md-icon>
+          Load more events
+        </button>
+      </div>
+    </section>
+
+    <!-- Tab 2: Recordings -->
+    <section id="recordings-page" class="m3-page" aria-labelledby="recordings-title">
+      <div class="m3-page-header">
+        <h2 id="recordings-title" class="m3-page-title">Recordings</h2>
+      </div>
+      <div class="m3-filter-bar">
+        <input id="recording-date" type="hidden">
+        <button id="recording-date-trigger" class="m3-date-picker-trigger" type="button" aria-haspopup="dialog" aria-expanded="false">
+          <span class="m3-date-picker-trigger-label">Recording date</span>
+          <span class="m3-date-picker-trigger-value">Select date</span>
+          <md-icon aria-hidden="true">calendar_month</md-icon>
+        </button>
+        <button class="m3-button m3-button--text" id="clear-recording-date" type="button">Clear date</button>
+      </div>
+      <p id="recording-range" class="m3-supporting-text">Reading stored range…</p>
+      <div id="recording-grid" class="m3-recording-grid"></div>
+      <div class="m3-load-more">
+        <button class="m3-button m3-button--tonal" id="more-recordings" type="button" hidden>
+          <md-icon>expand_more</md-icon>
+          Load more recordings
+        </button>
+      </div>
+    </section>
+
+    <!-- Tab 3: System -->
+    <section id="system-page" class="m3-page" aria-labelledby="system-title">
+      <div class="m3-page-header">
+        <h2 id="system-title" class="m3-page-title">System</h2>
+      </div>
+
+      <article class="m3-card">
+        <div class="m3-card-header">
+          <div>
+            <h3 class="m3-card-title"><md-icon>video_settings</md-icon>Camera & Video Pipeline</h3>
+            <p class="m3-card-supporting-text">Changes briefly restart the live stream and recording pipeline.</p>
+          </div>
+        </div>
+        <div class="m3-form-grid">
+          <md-filled-select id="config-camera" label="Camera Lens">
+            <md-select-option value="back"><div slot="headline">Back Camera</div></md-select-option>
+            <md-select-option value="front"><div slot="headline">Front Camera</div></md-select-option>
+          </md-filled-select>
+          <md-filled-select id="config-resolution" label="Video Resolution"></md-filled-select>
+          <md-filled-select id="config-fps" label="Target Frame Rate"></md-filled-select>
+          <md-filled-select id="config-encoder" label="H.264 Encoder"></md-filled-select>
+        </div>
+        <div class="m3-action-row">
+          <button class="m3-button m3-button--filled" id="apply-video-config-btn" type="button">
+            <md-icon>check</md-icon>
+            Apply Pipeline
+          </button>
+        </div>
+      </article>
+
+      <article class="m3-card">
+        <div class="m3-card-header">
+          <h3 class="m3-card-title">
+            <md-icon>memory</md-icon>
+            Device Diagnostics (Nexus 5)
+          </h3>
+        </div>
+        <dl id="system-data-grid" class="m3-data-grid"></dl>
+      </article>
+    </section>
+
+    <!-- Tab 4: Motion -->
+    <section id="motion-page" class="m3-page" aria-labelledby="motion-title">
+      <div class="m3-page-header">
+        <h2 id="motion-title" class="m3-page-title">Motion</h2>
+      </div>
+
+      <article class="m3-card">
+        <div class="m3-card-header">
+          <h3 class="m3-card-title">
+            <md-icon>crop_free</md-icon>
+            Ignored Motion Exclusion Areas
+          </h3>
+        </div>
+        <p id="mask-instructions" class="m3-card-supporting-text m3-section-description">
+          Areas covered by cyan rectangles are excluded from motion scoring. Drag to reposition; drag the lower-right corner to resize. With a selected area, use arrow keys to move it or Delete to remove it.
+        </p>
+        <div class="m3-mask-stage">
+          <video id="mask-video" autoplay muted playsinline></video>
+          <canvas id="mask-canvas" width="640" height="480" tabindex="0" aria-label="Motion exclusion mask editor" aria-describedby="mask-instructions"></canvas>
+        </div>
+        <div class="m3-action-row">
+          <button class="m3-button m3-button--outlined" id="add-mask-btn" type="button">
+            <md-icon>add</md-icon>
+            Add Area
+          </button>
+          <button class="m3-button m3-button--outlined" id="delete-mask-btn" type="button" disabled>
+            <md-icon>delete</md-icon>
+            Delete Selected
+          </button>
+          <button class="m3-button m3-button--filled" id="save-masks-btn" type="button">
+            <md-icon>save</md-icon>
+            Save Masks
+          </button>
+        </div>
+      </article>
+
+      <article class="m3-card">
+        <div class="m3-card-header">
+          <h3 class="m3-card-title">
+            <md-icon>tune</md-icon>
+            Algorithm Sensitivity & Timing
+          </h3>
+        </div>
+        <div class="m3-form-grid">
+          <md-filled-text-field id="motion-pixel-delta" label="Luma Delta (1-255)" type="number" min="1" max="255"></md-filled-text-field>
+          <md-filled-text-field id="motion-score" label="Motion Threshold (%)" type="number" min="0.01" max="100" step="0.01"></md-filled-text-field>
+          <md-filled-text-field id="motion-verify" label="Verify Duration (ms)" type="number" min="0" max="60000"></md-filled-text-field>
+          <md-filled-text-field id="motion-quiet" label="Quiet Close Time (ms)" type="number" min="500" max="300000"></md-filled-text-field>
+        </div>
+        <div class="m3-action-row">
+          <button class="m3-button m3-button--filled" id="save-motion-settings-btn" type="button">
+            <md-icon>save</md-icon>
+            Save Parameters
+          </button>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <nav class="m3-navigation-bar" aria-label="Primary navigation">
+    <button class="m3-nav-destination active" type="button" data-page="0" aria-current="page">
+      <span class="m3-nav-indicator"><md-icon>dashboard</md-icon></span>
+      <span class="m3-nav-label">Dashboard</span>
+    </button>
+    <button class="m3-nav-destination" type="button" data-page="1">
+      <span class="m3-nav-indicator"><md-icon>notifications</md-icon></span>
+      <span class="m3-nav-label">Events</span>
+    </button>
+    <button class="m3-nav-destination" type="button" data-page="2">
+      <span class="m3-nav-indicator"><md-icon>video_library</md-icon></span>
+      <span class="m3-nav-label">Recordings</span>
+    </button>
+    <button class="m3-nav-destination" type="button" data-page="3">
+      <span class="m3-nav-indicator"><md-icon>settings</md-icon></span>
+      <span class="m3-nav-label">System</span>
+    </button>
+    <button class="m3-nav-destination" type="button" data-page="4">
+      <span class="m3-nav-indicator"><md-icon>motion_photos_on</md-icon></span>
+      <span class="m3-nav-label">Motion</span>
+    </button>
+  </nav>
+
+  <!-- Local Material 3 single-date picker: Material Web has no stable picker. -->
+  <dialog id="date-picker-dialog" class="m3-date-picker-dialog" aria-labelledby="date-picker-title">
+    <header class="m3-date-picker-header">
+      <p id="date-picker-title" class="m3-date-picker-title">Select date</p>
+      <p id="date-picker-headline" class="m3-date-picker-headline">No date selected</p>
+    </header>
+    <div class="m3-date-picker-content">
+      <div class="m3-date-picker-toolbar">
+        <button id="date-picker-mode" class="m3-icon-button" type="button" aria-label="Switch to text input">
+          <md-icon aria-hidden="true">edit</md-icon>
+        </button>
+        <button id="date-picker-month-title" class="m3-date-picker-month-title" type="button" aria-label="Choose year"></button>
+        <div class="m3-date-picker-navigation" aria-label="Month navigation">
+          <button id="date-picker-previous" class="m3-icon-button" type="button" aria-label="Previous month"><md-icon aria-hidden="true">chevron_left</md-icon></button>
+          <button id="date-picker-next" class="m3-icon-button" type="button" aria-label="Next month"><md-icon aria-hidden="true">chevron_right</md-icon></button>
+        </div>
+      </div>
+      <div id="date-picker-calendar" class="m3-date-picker-calendar" role="grid" aria-label="Calendar"></div>
+      <div id="date-picker-input-mode" class="m3-date-picker-input-mode" hidden>
+        <label for="date-picker-text-input">Date</label>
+        <input id="date-picker-text-input" type="text" inputmode="numeric" autocomplete="off" placeholder="YYYY-MM-DD or MM/DD/YYYY" aria-describedby="date-picker-input-help">
+        <p id="date-picker-input-help">Enter a date as year, month, and day, or as month, day, and year.</p>
+        <p id="date-picker-input-error" class="m3-date-picker-input-error" role="alert" hidden></p>
+      </div>
+      <div id="date-picker-years" class="m3-date-picker-years" role="grid" aria-label="Choose year" hidden></div>
+    </div>
+    <footer class="m3-date-picker-actions">
+      <button id="date-picker-cancel" class="m3-button m3-button--text" type="button">Cancel</button>
+      <button id="date-picker-confirm" class="m3-button m3-button--text" type="button">OK</button>
+    </footer>
+  </dialog>
+
+  <!-- Player Dialog -->
+  <dialog id="player-dialog" class="m3-dialog" aria-labelledby="player-title">
+    <h2 class="m3-dialog-headline" id="player-title">Recording</h2>
+    <div class="m3-dialog-content">
+      <div class="m3-dialog-video-wrapper">
+        <video id="dialog-video" controls playsinline></video>
+      </div>
+      <p id="player-meta"></p>
+    </div>
+    <div class="m3-dialog-actions">
+      <button class="m3-button m3-button--text" id="close-player-btn" type="button">Close</button>
+    </div>
+  </dialog>
+
+  <!-- Material 3 Snackbar (local: no stable Material Web component exists) -->
+  <div id="snackbar" class="m3-snackbar" role="status" aria-live="polite" aria-atomic="true">
+    <md-icon aria-hidden="true">info</md-icon>
+    <span class="m3-snackbar-label"></span>
+  </div>
+
+  <script type="module" src="./main.js"></script>
+</body>
+</html>

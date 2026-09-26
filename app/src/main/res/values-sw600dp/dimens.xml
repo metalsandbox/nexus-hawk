@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="screen_margin">24dp</dimen>
+    <dimen name="address_label_width">96dp</dimen>
+    <dimen name="port_field_width">64dp</dimen>
+</resources>
