@@ -26,4 +26,4 @@ device controls on the local network.
 `web-src/` contains the editable WebUI. Run `npm ci` and `npm run dev` there for
 development, or `npm run build` to update the WebUI bundled into the APK.
 
-The project license has not been selected yet.
+Original project code is licensed under [MITNC-1.0 (MIT + NO CLAUDE)](LICENSE). Third-party components retain their respective licenses; see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).

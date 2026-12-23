@@ -11,5 +11,4 @@ The application includes or redistributes these third-party components:
 The full Apache License 2.0 text is in `licenses/Apache-2.0.txt`.
 The full BSD 3-Clause License text is in `licenses/BSD-3-Clause.txt`.
 
-These notices cover third-party components only. A license for the Nexus Hawk
-project itself has not been selected.
+These notices cover third-party components only. Original Nexus Hawk project code is licensed under MITNC-1.0; see `LICENSE`.
